@@ -68,7 +68,7 @@ Build the following:
    - Namespace: kube-system
    - Karpenter Helm install via Helm command (not a raw manifest) — document the command:
      helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter \
-       --version 1.0.0 \
+       --version 1.15.5 \
        --namespace kube-system \
        --set settings.clusterName=$(terraform output -raw cluster_name) \
        --set settings.interruptionQueue=$(terraform output -raw karpenter_queue_name) \
@@ -81,7 +81,7 @@ Build the following:
      - Instance families: t4g.small, t4g.medium
      - Capacity type: on-demand (not spot — Graviton free trial active, note in comment)
      - Resource limits: CPU 8, memory 32Gi
-     - Consolidation policy: WhenUnderutilized, consolidateAfter 30s
+     - Consolidation policy: WhenEmptyOrUnderutilized, consolidateAfter 30s
    - EC2NodeClass CRD (karpenter.k8s.aws/v1) with:
      - AMI family: AL2023
      - Subnet selector: karpenter.sh/discovery: petclinic-{env}
@@ -117,7 +117,7 @@ Then run kubectl apply --dry-run=client on metrics-server.yaml and nodepool.yaml
 3. Install Karpenter (use the command from karpenter-install.yaml):
    ```bash
    helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter \
-     --version 1.0.0 --namespace kube-system \
+     --version 1.15.5 --namespace kube-system \
      --set settings.clusterName=$(cd terraform/environments/dev && terraform output -raw cluster_name) \
      ...
    ```

@@ -6,7 +6,7 @@ A fully managed Kubernetes cluster on AWS:
 
 | Resource | Details |
 |----------|---------|
-| EKS Cluster | Kubernetes, public endpoint, eu-central-1 |
+| EKS Cluster | Kubernetes 1.36, public endpoint, eu-central-1 (the videos show 1.29, which AWS no longer offers) |
 | Cluster IAM Role | `AmazonEKSClusterPolicy` |
 | Managed Node Group | 2x `t4g.small` (ARM/Graviton), min 2 / max 4 |
 | Node IAM Role | `AmazonEKSWorkerNodePolicy`, `AmazonEKS_CNI_Policy`, `AmazonEC2ContainerRegistryReadOnly` |
