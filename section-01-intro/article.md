@@ -68,7 +68,7 @@ All infrastructure code goes into `petclinic-platform/`. You never modify the ap
 **Target: under $10 for the entire course.**
 
 - EKS control plane: $0.10/hr — the only unavoidable cost. Run `terraform destroy` after each session.
-- EKS nodes: t4g.small — free trial until Dec 2026
+- EKS nodes: t4g.small — free trial until Dec 2027
 - RDS: db.t4g.micro — free tier 12 months
 - No NAT Gateway — saves ~$35/month
 

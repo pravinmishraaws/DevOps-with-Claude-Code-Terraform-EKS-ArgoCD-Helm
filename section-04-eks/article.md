@@ -32,7 +32,7 @@ Pods need AWS permissions (to pull images from ECR, read secrets from Secrets Ma
 The OIDC provider you create here is used in every section that needs AWS permissions from a pod.
 
 ### Graviton Nodes (ARM64)
-`t4g.small` = 2 vCPU, 2 GiB RAM. ARM-based Graviton processors. On the free trial until Dec 2026.
+`t4g.small` = 2 vCPU, 2 GiB RAM. ARM-based Graviton processors. On the free trial until Dec 2027.
 
 **Important:** Any Docker image you deploy must be built for `linux/arm64`. Deploying an `amd64` image to a Graviton node causes `exec format error` — the pod starts but the process crashes immediately. You handle this in Section 5 (ECR) and Section 11 (CI pipeline).
 
